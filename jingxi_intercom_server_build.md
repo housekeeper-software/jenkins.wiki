@@ -2,7 +2,7 @@
 
 node{
     stage("code download"){
-        def ret = checkout([$class: 'SubversionSCM', additionalCredentials: [], excludedCommitMessages: '', excludedRegions: '', excludedRevprop: '', excludedUsers: '', filterChangelog: false, ignoreDirPropChanges: false, includedRegions: '', locations: [[cancelProcessOnExternalsFail: true, credentialsId: '9f7247c8-3d23-4075-970b-ec1a001196ba', depthOption: 'infinity', ignoreExternalsOption: true, local: './source', remote: 'https://101.132.142.103:6212/svn/smartlife/source/hw/trunk/project/jingxi/server']], quietOperation: true, workspaceUpdater: [$class: 'UpdateUpdater']])
+        def ret = checkout([$class: 'SubversionSCM', additionalCredentials: [], excludedCommitMessages: '', excludedRegions: '', excludedRevprop: '', excludedUsers: '', filterChangelog: false, ignoreDirPropChanges: false, includedRegions: '', locations: [[cancelProcessOnExternalsFail: true, credentialsId: '9f7247c8-3d23-4075-970b-ec1a001196ba', depthOption: 'infinity', ignoreExternalsOption: true, local: './source', remote: 'https://xxx/svn/smartlife/source/hw/trunk/project/jingxi/server']], quietOperation: true, workspaceUpdater: [$class: 'UpdateUpdater']])
         version = ret['SVN_REVISION']
         writeFile file: 'svnversion', text: version
         sh'''
