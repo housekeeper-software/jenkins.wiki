@@ -1,3 +1,4 @@
+~~~
 node{
     stage("prepare"){
         sh '''
@@ -22,3 +23,4 @@ node{
         """
     }
 }
+~~~
