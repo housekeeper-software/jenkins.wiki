@@ -12,7 +12,7 @@ node{
 #ifndef VERSION_H
 #define VERSION_H
 
-#define JXVERSION "4.0.0.$(cat svnversion)"
+#define JXVERSION "1.0.0.$(cat svnversion)"
 #define JXBUILDTIME "$(date "+%Y-%m-%d %H:%M:%S")"
 
 #endif /* VERSION_H */ 
