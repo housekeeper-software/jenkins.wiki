@@ -40,7 +40,7 @@ EOF
     }
     stage("build"){
        sh """
-            docker run -dit -v .:/data -v ${THIRD_PARTY}/source/server/third_party_build/linux/dist:/third_party --name jingxi_intercom_server_build cdev:v1
+            docker run -dit -v ${env.WORKSPACE}:/data -v ${THIRD_PARTY}/source/server/third_party_build/linux/dist:/third_party --name jingxi_intercom_server_build cdev:v1
             docker exec jingxi_intercom_server_build /bin/bash -c "source /etc/bashrc && chmod +x /data/source/linux/intercom_build.sh && cd /data/source/linux && ./intercom_build.sh /third_party /data/source/build"
             docker stop jingxi_intercom_server_build
             docker rm jingxi_intercom_server_build
