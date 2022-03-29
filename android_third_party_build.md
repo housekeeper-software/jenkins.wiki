@@ -5,7 +5,7 @@ node{
     
     stage("prepare"){
         sh '''
-            delimage(){
+            del_container(){
                 m=$(docker ps --filter="name=$1" -q | xargs)
                 [[ -n $m ]] && docker stop $m
 
@@ -13,7 +13,7 @@ node{
                 [[ -n $i ]] && docker rm $i  
             }
             name=intercom_third_party_android_build
-            delimage $name || true
+            del_container $name || true
         '''
     }
     stage("build"){
