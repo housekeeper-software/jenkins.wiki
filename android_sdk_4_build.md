@@ -26,15 +26,15 @@ node{
 
     stage("stop docker"){
         sh '''
-            delimage(){
-                m=$(docker ps --filter="name=${1}" -q | xargs)
+            del_container(){
+                m=$(docker ps --filter="name=$1" -q | xargs)
                 [[ -n $m ]] && docker stop $m
 
                 i=$(docker ps -a --filter="name=$1" -q | xargs)
                 [[ -n $i ]] && docker rm $i  
             }
            
-            name=android_sdk_4_build
+            del_container=android_sdk_4_build
             delimage $name || true
         '''
     }
