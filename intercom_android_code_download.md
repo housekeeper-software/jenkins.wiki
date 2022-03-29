@@ -6,7 +6,7 @@ note: com.hachismart.iot.iohapp;com.jingxi.smartlife;com.smartlife.door_manager_
 ~~~
 node{
     stage("code download"){
-        def ret = checkout([$class: 'SubversionSCM', additionalCredentials: [], excludedCommitMessages: '', excludedRegions: '', excludedRevprop: '', excludedUsers: '', filterChangelog: false, ignoreDirPropChanges: false, includedRegions: '', locations: [[cancelProcessOnExternalsFail: true, credentialsId: '9f7247c8-3d23-4075-970b-ec1a001196ba', depthOption: 'infinity', ignoreExternalsOption: true, local: './source', remote: 'https://xxx/svn/smartlife/source/hw/trunk/project/jingxi']], quietOperation: true, workspaceUpdater: [$class: 'UpdateUpdater']])
+        def ret = checkout([$class: 'SubversionSCM', additionalCredentials: [], excludedCommitMessages: '', excludedRegions: '', excludedRevprop: '', excludedUsers: '', filterChangelog: false, ignoreDirPropChanges: false, includedRegions: '', locations: [[cancelProcessOnExternalsFail: true, credentialsId: '9f7247c8-3d23-4075-970b-ec1a001196ba', depthOption: 'infinity', ignoreExternalsOption: true, local: './source', remote: 'https://101.132.142.103:6212/svn/smartlife/source/hw/trunk/project/jingxi']], quietOperation: true, workspaceUpdater: [$class: 'UpdateUpdater']])
         version = ret['SVN_REVISION']
         writeFile file: 'svnversion', text: version
         sh'''
@@ -25,21 +25,21 @@ EOF
     }
     stage("create license"){
          sh'''
-        rm -rf license.h
-        touch license.h
-        echo "#ifndef LICENSE_H" >> license.h
-        echo "#define LICENSE_H" >> license.h
-        echo '#define PRODUCT_LICENSE_CONFIG "'${cloud_key}'"' >> license.h
-        echo '#define WHITE_LIST_CONFIG "'${white_list}'"' >> license.h
-        echo "#endif" >> license.h
+            rm -rf license.h
+            touch license.h
+            echo "#ifndef LICENSE_H" >> license.h
+            echo "#define LICENSE_H" >> license.h
+            echo '#define PRODUCT_LICENSE_CONFIG "'${cloud_key}'"' >> license.h
+            echo '#define WHITE_LIST_CONFIG "'${white_list}'"' >> license.h
+            echo "#endif" >> license.h
         ''' 
     }
      stage("version"){
         sh'''
-        cp version.h ./source/intercom/build/android/Intercom/app/src/main/cpp/src/main/version.h
-        cp version.h ./source/intercom/build/android/outdoor/app/src/main/cpp/src/main/version.h
-        cp version.h ./source/intercom/build/android/Server/app/src/main/cpp/src/main/version.h
-        cp license.h ./source/intercom/build/android/Intercom/app/src/main/cpp/src/main/license.h
+            cp version.h ./source/intercom/build/android/Intercom/app/src/main/cpp/src/main/version.h
+            cp version.h ./source/intercom/build/android/outdoor/app/src/main/cpp/src/main/version.h
+            cp version.h ./source/intercom/build/android/Server/app/src/main/cpp/src/main/version.h
+            cp license.h ./source/intercom/build/android/Intercom/app/src/main/cpp/src/main/license.h
         '''
     }
 }
