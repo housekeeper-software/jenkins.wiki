@@ -1,8 +1,9 @@
 ~~~
-
 node{
+    def THIRD_PARTY = env.JENKINS_HOME + '/workspace/ssc_server_code_download'
+    
     stage("code download"){
-        def ret = checkout([$class: 'SubversionSCM', additionalCredentials: [], excludedCommitMessages: '', excludedRegions: '', excludedRevprop: '', excludedUsers: '', filterChangelog: false, ignoreDirPropChanges: false, includedRegions: '', locations: [[cancelProcessOnExternalsFail: true, credentialsId: '9f7247c8-3d23-4075-970b-ec1a001196ba', depthOption: 'infinity', ignoreExternalsOption: true, local: './source', remote: 'https://xxx/svn/smartlife/source/hw/trunk/project/jingxi/server']], quietOperation: true, workspaceUpdater: [$class: 'UpdateUpdater']])
+        def ret = checkout([$class: 'SubversionSCM', additionalCredentials: [], excludedCommitMessages: '', excludedRegions: '', excludedRevprop: '', excludedUsers: '', filterChangelog: false, ignoreDirPropChanges: false, includedRegions: '', locations: [[cancelProcessOnExternalsFail: true, credentialsId: '9f7247c8-3d23-4075-970b-ec1a001196ba', depthOption: 'infinity', ignoreExternalsOption: true, local: './source', remote: 'https://101.132.142.103:6212/svn/smartlife/source/hw/trunk/project/jingxi/server']], quietOperation: true, workspaceUpdater: [$class: 'UpdateUpdater']])
         version = ret['SVN_REVISION']
         writeFile file: 'svnversion', text: version
         sh'''
@@ -21,12 +22,12 @@ EOF
     }
      stage("version"){
         sh'''
-        cp version.h ./source/relayserver/main/version.h
+            cp version.h ./source/relayserver/main/version.h
         '''
     }
     stage("prepare"){
         sh '''
-            delimage(){
+            del_container(){
                 m=$(docker ps --filter="name=$1" -q | xargs)
                 [[ -n $m ]] && docker stop $m
 
@@ -34,12 +35,12 @@ EOF
                 [[ -n $i ]] && docker rm $i  
             }
             name=jingxi_intercom_server_build
-            delimage $name || true
+            del_container $name || true
         '''
     }
     stage("build"){
        sh """
-            docker run -dit -v ${env.JENKINS_HOME}/workspace/jingxi_intercom_server_build:/data -v ${env.JENKINS_HOME}/workspace/ssc_server_code_download/source/server/third_party_build/linux/dist:/third_party --name jingxi_intercom_server_build cdev:v1
+            docker run -dit -v .:/data -v ${THIRD_PARTY}/source/server/third_party_build/linux/dist:/third_party --name jingxi_intercom_server_build cdev:v1
             docker exec jingxi_intercom_server_build /bin/bash -c "source /etc/bashrc && chmod +x /data/source/linux/intercom_build.sh && cd /data/source/linux && ./intercom_build.sh /third_party /data/source/build"
             docker stop jingxi_intercom_server_build
             docker rm jingxi_intercom_server_build
