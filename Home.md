@@ -1,3 +1,8 @@
+# jenkins
+~~~
+将 jenkins 用户添加到 docker 用户组, 否则，没法调用docker命令
+sudo usermod -a -G docker jenkins
+~~~
 # ssc server 打包  
 ~~~
 ssc 服务器包含一组即时通讯的组件，步骤如下：
@@ -30,6 +35,7 @@ ssc 服务器包含一组即时通讯的组件，步骤如下：
 3. 编译主程序以及相关动态库： rv1109_app_build
 4. 主程序以及第三方库打包： rv1109_bin_package
 5. 资源打包，rv1109_res_package， 这里是需要提供编译参数，对应与svn上的目录。默认为jingxi,表示是标准版本资源
+6. 打包程序在共享目录输出python.dev.tar.gz,和 python.tar.gz，前者用于开发，后者用于生产环境，需要安装到固件中
 ~~~
 
 # 镜像制作  
