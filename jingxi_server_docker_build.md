@@ -18,23 +18,18 @@ node{
     }
     stage("upload"){
         sh'''
-            docker login -u jingxi@starsoftcomm.com -p Jx5100061000 registry.cn-shanghai.aliyuncs.com
+            docker login -u userid -p password registry.cn-shanghai.aliyuncs.com
             docker push registry.cn-shanghai.aliyuncs.com/smartlife-docker/transit_release:latest
         '''
     }
 }
 ~~~
-
-# dockerfile
-~~~
-FROM centos:7
+FROM debian:10
 USER root
 
-#RUN yum install -y gdb
-RUN yum install -y centos-release-scl-rh && \
-	yum install -y devtoolset-7-libatomic-devel && \
-	yum -y clean all && \
-	rm -rf /var/cache
+RUN apt-get update \
+	&& apt-get install -y libatomic1 \
+	&& apt-get -y clean
 
 
 WORKDIR /app
