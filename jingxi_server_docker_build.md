@@ -24,6 +24,8 @@ node{
     }
 }
 ~~~
+# 镜像打包
+~~~
 FROM debian:10
 USER root
 
