@@ -6,7 +6,8 @@ node{
 
     stage("pack third_party"){
         sh """
-            rm -f temp
+            mkdir -p ${OUTPUT}
+            rm -rf temp
             cp -r ${SRCDIR}/source/third_party_build/rv1109/dist/lib temp
             cd temp
             find . -type d -name ".svn" |xargs rm -rf
@@ -15,7 +16,7 @@ node{
     }
     stage("pack app"){
         sh """
-            rm -f temp
+            rm -rf temp
             cp -r ${SRCDIR}/build temp
             cd temp
             find . -type d -name ".svn" |xargs rm -rf
