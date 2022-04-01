@@ -1,5 +1,6 @@
 ~~~
 复制 cmake-3.18.6-Linux-x86_64.sh 到 dockerfile所在目录
+docker build -t cdev:v1
 ~~~
 ~~~
 FROM debian:10 as builder
