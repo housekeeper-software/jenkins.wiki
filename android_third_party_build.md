@@ -1,10 +1,11 @@
 ~~~
 node{
-    def SRCDIR = env.JENKINS_HOME + '/workspace/intercom_android_code_download'
+    def SRCDIR = env.JENKINS_HOME + '/workspace/android_code_download'
+    def OUTPUT = env.JENKINS_HOME + '/build/android/intercomsdk'
     def VERSION = sh(script: "cat ${SRCDIR}/svnversion", returnStdout: true)
     
     stage("prepare"){
-        sh '''
+        sh '''#!/bin/bash
             del_container(){
                 m=$(docker ps --filter="name=$1" -q | xargs)
                 [[ -n $m ]] && docker stop $m
@@ -19,7 +20,7 @@ node{
     stage("build"){
        sh """
             docker run -dit -v ${SRCDIR}:/data --name intercom_third_party_android_build android:v1
-            docker exec intercom_third_party_android_build /bin/bash -c "source /etc/bashrc && chmod -R +x /data/source/third_party_build/android/ && cd /data/source/third_party_build/android && ./build-all.sh"
+            docker exec intercom_third_party_android_build /bin/bash -c "source /etc/profile && chmod -R +x /data/source/third_party_build/android/ && cd /data/source/third_party_build/android && ./build-all.sh"
             docker stop intercom_third_party_android_build
             docker rm intercom_third_party_android_build
         """
@@ -27,14 +28,16 @@ node{
     stage("deploy"){
         sh """
             mkdir -p dist
-            mkdir -p pack
+            mkdir -p ${OUTPUT}
             
             cd ${SRCDIR}/source/third_party_build/android
             ./dist-header.sh ${env.WORKSPACE}/dist/include
             ./dist-lib.sh ${env.WORKSPACE}/dist/jniLibs
-            cd ${env.WORKSPACE}
-    
-            tar zcvf ./pack/android_third_party_version_4_0_${VERSION}.tar.gz dist
+            
+            cd ${env.WORKSPACE}/dist
+            find . -type d -name ".svn" |xargs rm -rf
+            tar zcvf ${OUTPUT}/android_third_party_for_dev_version_4_0_${VERSION}.tar.gz .
+            cd ..
             rm -rf dist
         """
     }
