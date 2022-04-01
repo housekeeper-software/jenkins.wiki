@@ -1,4 +1,8 @@
 ~~~
+多渠道打包，默认为jingxi，标准版本
+如有定制版，提供不同的channel
+~~~
+~~~
 node{
     def SRCDIR = env.JENKINS_HOME + '/workspace/rv1109_code_download'
     def OUTPUT = env.JENKINS_HOME + '/build/rv1109/dist'    
@@ -6,7 +10,8 @@ node{
 
     stage("pack res"){
         sh """
-            rm -f temp
+            mkdir -p ${OUTPUT}
+            rm -rf temp
             cp -r ${SRCDIR}/source/intercom/build/desktop/outdoor/meta/${channel}/res temp
             cd temp
             find . -type d -name ".svn" |xargs rm -rf
