@@ -2,6 +2,7 @@
 复制 cmake-3.18.6-Linux-x86_64.sh 到 dockerfile所在目录
 复制 commandlinetools-linux-8092744_latest.zip 到 dockerfile所在目录
 以上是为了加速构建，这些文件下载实在太慢
+docker build -t anroid:v1
 ~~~
 ~~~
 FROM debian:10 as builder
