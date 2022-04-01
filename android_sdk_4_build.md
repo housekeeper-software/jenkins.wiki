@@ -16,16 +16,17 @@ def compile(String rootDir,String projName){
         touch local.properties
         echo "ndk.dir=/opt/android/sdk/ndk/20.1.5948944\nsdk.dir=/opt/android/sdk" > local.properties
 
-        docker exec android_sdk_4_build /bin/bash -c "source /etc/bashrc && cd /data/source/intercom/build/android/${projName} && ./gradlew compileReleaseSources && ./gradlew compileDebugSources"
+        docker exec android_sdk_4_build /bin/bash -c "source /etc/profile && cd /data/source/intercom/build/android/${projName} && ./gradlew compileReleaseSources && ./gradlew compileDebugSources"
     """
 }
 
 node{
-    def SRCDIR = env.JENKINS_HOME + '/workspace/intercom_android_code_download'
+    def SRCDIR = env.JENKINS_HOME + '/workspace/android_code_download'
+    def OUTPUT = env.JENKINS_HOME + '/build/android/intercomsdk'
     def VERSION = sh(script: "cat ${SRCDIR}/svnversion", returnStdout: true)
 
     stage("stop docker"){
-        sh '''
+        sh '''#!/bin/bash
             del_container(){
                 m=$(docker ps --filter="name=$1" -q | xargs)
                 [[ -n $m ]] && docker stop $m
@@ -34,12 +35,13 @@ node{
                 [[ -n $i ]] && docker rm $i  
             }
            
-            del_container=android_sdk_4_build
-            delimage $name || true
+            name=android_sdk_4_build
+            del_container $name || true
         '''
     }
     stage("copy third_party"){
         sh """
+            rm -rf ${SRCDIR}/source/third_party/android-clang
             mkdir -p ${SRCDIR}/source/third_party/android-clang
             cd ${SRCDIR}/source/third_party_build/android
             ./dist-header.sh ${SRCDIR}/source/third_party/android-clang/include
@@ -70,10 +72,11 @@ node{
         copyOutput(SRCDIR,'Server')
         copyOutput(SRCDIR,'outdoor')
         sh """
-            mkdir -p pack
+            mkdir -p ${OUTPUT}
             cd ./android
             find ./ -name *.a | xargs rm -rf
-            tar zcvf ../pack/androidsdk_LicenseVaild_version_4_0_${VERSION}.tar.gz .
+            find . -type d -name ".svn" |xargs rm -rf
+            tar zcvf ${OUTPUT}/androidsdk_LicenseVaild_version_4_0_${VERSION}.tar.gz .
         """
     }
     stage("cleanup"){
