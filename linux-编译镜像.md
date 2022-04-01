@@ -1,21 +1,30 @@
 ~~~
-FROM centos:7
+复制 cmake-3.18.6-Linux-x86_64.sh 到 dockerfile所在目录
+~~~
+~~~
+FROM debian:10 as builder
 USER root
-RUN yum install -y wget \
-    yum install -y centos-release-scl \
-    yum install -y devtoolset-7 \
-    yum install -y autoconf \
-    yum install -y automake \
-    yum install -y libtool
 
-RUN echo "source /opt/rh/devtoolset-7/enable" >> /etc/bashrc
+RUN apt-get update && \
+    apt-get -y --force-yes install wget curl build-essential nasm autoconf automake libtool bzip2 unzip pkg-config
+
+COPY cmake-3.18.6-Linux-x86_64.sh .
+
+RUN  chmod u+x cmake-3.18.6-Linux-x86_64.sh \
+    && mkdir -p /usr/bin/cmake \
+    && ./cmake-3.18.6-Linux-x86_64.sh --skip-license --prefix=/usr/bin/cmake \
+    && rm -rf cmake-3.18.6-Linux-x86_64.sh
+
+ENV PATH="/usr/bin/cmake/bin:${PATH}"
+
+RUN echo "PATH=$PATH"  >> /etc/profile
+
 SHELL ["/bin/bash", "--login", "-c"]
+
 RUN gcc --version
 
-RUN wget https://cmake.org/files/v3.18/cmake-3.18.6-Linux-x86_64.tar.gz \
-        && tar -zxvf cmake-3.18.6-Linux-x86_64.tar.gz \
-        && mv cmake-3.18.6-Linux-x86_64 cmake-3.18.6 \
-        && ln -sf /cmake-3.18.6/bin/* /usr/bin
 RUN cmake --version
+
+RUN cat /etc/profile
 
 ~~~
