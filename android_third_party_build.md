@@ -1,10 +1,4 @@
 ~~~
-参数化编译：
-cloud_key: tErnfEBK9gyhSilgN0k2uz2cOpU62zGRIsSPpZrwga81LkZjIifUyGANKdXx0gVSZGEh8DWuSyc=
-white_list: Zg2vhkbmTbkAahp/oSCP7e/GC5b36ys1pLdqY8wJr7mWXscAJ6rb4Bxs7ZP/iWM9rAd1nzZomN+z3NFnpoocrYHfsNjjvDHHKJr54Cddg8insTwQpSmP2Q==
-包含： com.hachismart.iot.iohapp;com.jingxi.smartlife;com.smartlife.door_manager_application;
-~~~
-~~~
 node{
     def SRCDIR = env.JENKINS_HOME + '/workspace/jingxi_code_update'
     def OUTPUT = env.JENKINS_HOME + '/build/android/intercomsdk'
