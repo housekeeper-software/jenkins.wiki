@@ -9,6 +9,7 @@ def writeVersion(String filename,String verName,String dateName,String prefix,St
 
 node{
     def SRCDIR = env.JENKINS_HOME + '/workspace/jingxi_code_update'
+    def VERSION = sh(script: "cat ${SRCDIR}/svnversion", returnStdout: true)
     stage("prepare"){
         sh '''#!/bin/bash
             del_container(){
