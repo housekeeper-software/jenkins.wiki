@@ -18,7 +18,7 @@ node{
     }
     stage("upload"){
         sh'''
-            docker login -u jingxi@starsoftcomm.com -p Jx5100061000 registry.cn-shanghai.aliyuncs.com
+            docker login -u xxx -p xxx registry.cn-shanghai.aliyuncs.com
             docker push registry.cn-shanghai.aliyuncs.com/smartlife-docker/transit_release:latest
         '''
     }
