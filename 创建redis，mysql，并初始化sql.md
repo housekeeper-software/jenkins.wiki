@@ -68,5 +68,5 @@ networks:
 ~~~
 ~~~
 - /data/mysql/init:/docker-entrypoint-initdb.d/: sql文件放在 /data/mysql/init目录下
-这里需要注意，必须指定 - MYSQL_DATABASE=xxx，所以sql不会执行
+这里需要注意，必须指定 - MYSQL_DATABASE=xxx，否则sql不会执行
 ~~~
