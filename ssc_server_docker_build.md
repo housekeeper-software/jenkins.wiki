@@ -1,7 +1,7 @@
 # 编译脚本
 ~~~
 node{
-    def SRCDIR = env.JENKINS_HOME + '/workspace/ssc_server_code_download'
+    def SRCDIR = env.JENKINS_HOME + '/workspace/ssc_code_update'
  
     stage("build"){
         sh """
@@ -18,7 +18,7 @@ node{
     }
     stage("upload"){
         sh'''
-            docker login -u userid -p password registry.cn-shanghai.aliyuncs.com
+            docker login -u xxx -p xxx registry.cn-shanghai.aliyuncs.com
             docker push registry.cn-shanghai.aliyuncs.com/smartlife-docker/coocare_release:latest
         '''
     }
