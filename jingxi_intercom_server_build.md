@@ -29,13 +29,13 @@ node{
     stage("version"){
         writeVersion("version.h","JXVERSION","JXBUILDTIME","1.0.0.",VERSION)
         sh"""
-            cp version.h ${SRCDIR}/source/relayserver/main/version.h
+            cp version.h ${SRCDIR}/source/server/relayserver/main/version.h
         """
     }
     stage("build"){
        sh """
             docker run -dit -v ${SRCDIR}:/data -v ${THIRD_PARTY}/source/server/third_party_build/linux/dist:/third_party --name jingxi_intercom_server_build cdev:v1
-            docker exec jingxi_intercom_server_build /bin/bash -c "chmod +x /data/source/linux/intercom_build.sh && cd /data/source/linux && ./intercom_build.sh /third_party /data/source/build"
+            docker exec jingxi_intercom_server_build /bin/bash -c "chmod +x /data/source/server/linux/intercom_build.sh && cd /data/source/server/linux && ./intercom_build.sh /third_party /data/source/server/build"
             docker stop jingxi_intercom_server_build
             docker rm jingxi_intercom_server_build
         """
