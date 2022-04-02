@@ -2,7 +2,7 @@
 ~~~
 node{
     def THIRD_PARTY = env.JENKINS_HOME + '/workspace/ssc_code_update'
-    def SRCDIR = env.JENKINS_HOME + '/workspace/jingxi_intercom_server_build'
+    def SRCDIR = env.JENKINS_HOME + '/workspace/jingxi_code_update'
     stage("build"){
         sh"""
             rm -rf lib
@@ -10,8 +10,8 @@ node{
             mkdir lib
             mkdir bin
             cp ${THIRD_PARTY}/source/server/third_party_build/linux/dist/lib/* ./lib
-            cp ${SOURCE}/source/build/* ./bin
-            cp ${SOURCE}/source/docker/dockerfile .
+            cp ${SRCDIR}/source/server/build/* ./bin
+            cp ${SRCDIR}/source/server/docker/dockerfile .
             
             docker build -t registry.cn-shanghai.aliyuncs.com/smartlife-docker/transit_release:latest .
         """
