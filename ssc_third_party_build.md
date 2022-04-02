@@ -1,6 +1,6 @@
 ~~~
 node{
-    def SRCDIR = env.JENKINS_HOME + '/workspace/ssc_server_code_download'
+    def SRCDIR = env.JENKINS_HOME + '/workspace/ssc_code_update'
     stage("prepare"){
         sh '''#!/bin/bash
             del_container(){
