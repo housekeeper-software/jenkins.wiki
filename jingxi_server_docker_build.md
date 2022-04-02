@@ -1,8 +1,8 @@
 # 编译脚本
 ~~~
 node{
-    def THIRD_PARTY = env.JENKINS_HOME + '/workspace/ssc_server_code_download'
-    def SOURCE = env.JENKINS_HOME + '/workspace/jingxi_intercom_server_build'
+    def THIRD_PARTY = env.JENKINS_HOME + '/workspace/ssc_code_update'
+    def SRCDIR = env.JENKINS_HOME + '/workspace/jingxi_intercom_server_build'
     stage("build"){
         sh"""
             rm -rf lib
@@ -18,7 +18,7 @@ node{
     }
     stage("upload"){
         sh'''
-            docker login -u userid -p password registry.cn-shanghai.aliyuncs.com
+            docker login -u xxx -p xxx registry.cn-shanghai.aliyuncs.com
             docker push registry.cn-shanghai.aliyuncs.com/smartlife-docker/transit_release:latest
         '''
     }
