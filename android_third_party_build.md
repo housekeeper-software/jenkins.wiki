@@ -1,6 +1,6 @@
 ~~~
 node{
-    def SRCDIR = env.JENKINS_HOME + '/workspace/android_code_download'
+    def SRCDIR = env.JENKINS_HOME + '/workspace/jingxi_code_update'
     def OUTPUT = env.JENKINS_HOME + '/build/android/intercomsdk'
     def VERSION = sh(script: "cat ${SRCDIR}/svnversion", returnStdout: true)
     
