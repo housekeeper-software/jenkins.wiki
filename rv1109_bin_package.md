@@ -6,6 +6,7 @@ node{
 
     stage("pack app"){
         sh """
+            mkdir -p ${OUTPUT}
             rm -rf temp
             cp -r ${SRCDIR}/build/rv1109 temp
             cd temp
