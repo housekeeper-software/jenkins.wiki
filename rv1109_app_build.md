@@ -33,9 +33,9 @@ node{
     }
     stage("build"){
         sh """
-            rm -rf ${SRCDIR}/build
+            rm -rf ${SRCDIR}/rv1109/build
             docker run -dit -v ${SRCDIR}:/data --name rv1109_app_build rv1109:v1
-            docker exec rv1109_app_build /bin/bash -c "source /etc/profile && chmod +x /data/source/intercom/build/desktop/rv1109/outdoor_build.sh && cd /data/source/intercom/build/desktop/rv1109 && ./outdoor_build.sh /data/source/third_party_build/rv1109/dist /data/build"
+            docker exec rv1109_app_build /bin/bash -c "source /etc/profile && chmod +x /data/source/intercom/build/desktop/rv1109/outdoor_build.sh && cd /data/source/intercom/build/desktop/rv1109 && ./outdoor_build.sh /data/source/third_party_build/rv1109/dist /data/rv1109/build"
             docker stop rv1109_app_build
             docker rm rv1109_app_build
         """
