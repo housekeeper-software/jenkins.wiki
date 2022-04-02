@@ -7,7 +7,7 @@ node{
     stage("pack app"){
         sh """
             rm -rf temp
-            cp -r ${SRCDIR}/build temp
+            cp -r ${SRCDIR}/rv1109/build temp
             cd temp
             find . -type d -name ".svn" |xargs rm -rf
             tar zcvf ${OUTPUT}/rv1109_bin_1.0.0.${VERSION}.tar.gz .
