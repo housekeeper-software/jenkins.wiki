@@ -1,6 +1,6 @@
 ~~~
 node{
-    def SRCDIR = env.JENKINS_HOME + '/workspace/rv1109_code_download'
+    def SRCDIR = env.JENKINS_HOME + '/workspace/jingxi_code_update'
     def OUTPUT = env.JENKINS_HOME + '/build/rv1109/dev'
     def VERSION = sh(script: "cat ${SRCDIR}/svnversion", returnStdout: true)
     
