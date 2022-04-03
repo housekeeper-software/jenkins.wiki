@@ -22,7 +22,7 @@ def compile(String rootDir,String projName){
         touch local.properties
         echo "ndk.dir=/opt/android/sdk/ndk/20.1.5948944\nsdk.dir=/opt/android/sdk" > local.properties
 
-        docker exec android_sdk_4_build /bin/bash -c "source /etc/profile && cd /data/source/intercom/build/android/${projName} && ./gradlew compileReleaseSources && ./gradlew compileDebugSources"
+        docker exec android_sdk_4_build /bin/bash -c "source /etc/profile && cd /data/source/intercom/build/android/${projName} && ./gradlew clean compileReleaseSources && ./gradlew clean compileDebugSources"
     """
 }
 
