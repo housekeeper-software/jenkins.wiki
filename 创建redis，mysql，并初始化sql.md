@@ -8,7 +8,9 @@ systemctl enable docker
 
 systemctl start docker
 
-cp docker-compose-Linux-x86_64 /usr/local/bin/docker-compose
+wget https://github.com/docker/compose/releases/download/v2.4.0/docker-compose-linux-x86_64
+
+cp docker-compose-linux-x86_64 /usr/local/bin/docker-compose
 
 chmod +x /usr/local/bin/docker-compose
 
