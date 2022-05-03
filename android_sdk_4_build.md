@@ -79,6 +79,7 @@ node{
             cp version.h ${SRCDIR}/source/intercom/build/android/Intercom/app/src/main/cpp/src/main/version.h
             cp version.h ${SRCDIR}/source/intercom/build/android/outdoor/app/src/main/cpp/src/main/version.h
             cp version.h ${SRCDIR}/source/intercom/build/android/Server/app/src/main/cpp/src/main/version.h
+            cp version.h ${SRCDIR}/source/intercom/build/android/outdoorproxy/app/src/main/cpp/src/main/version.h
             cp license.h ${SRCDIR}/source/intercom/build/android/Intercom/app/src/main/cpp/src/main/license.h
             rm -rf ./android
             docker run -dit -v ${SRCDIR}:/data --name android_sdk_4_build android:v1
@@ -96,11 +97,16 @@ node{
     stage("build outdoor"){        
         compile(SRCDIR,'outdoor')
     }
+   
+    stage("build outdoorproxy"){        
+        compile(SRCDIR,'outdoorproxy')
+    }
     
     stage("pack android sdk"){
         copyOutput(SRCDIR,'Intercom')
         copyOutput(SRCDIR,'Server')
         copyOutput(SRCDIR,'outdoor')
+        copyOutput(SRCDIR,'outdoorproxy')
         sh """
             mkdir -p ${OUTPUT}
             cd ./android
