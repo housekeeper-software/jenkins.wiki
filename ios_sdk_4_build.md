@@ -45,6 +45,8 @@ node{
         sh"""
 
         cd ${SRCDIR}/source/intercom/build/ios/IntercomSDK
+        
+        
         xcodebuild clean
       
         xcodebuild -sdk iphonesimulator -destination 'platform=iOS Simulator,name=iPhone 7 Plus,OS=10.3' -configuration "Release"
@@ -93,5 +95,6 @@ node{
         """
     }
 }
+
 
 ~~~
