@@ -7,9 +7,6 @@ node{
     
     stage("build"){
         sh"""
-        
-        alias nasm=/usr/local/bin/nasm
-        alias yasm=/usr/local/bin/yasm
         rm -rf ${THIRD_PARTY}/include
         rm -rf ${THIRD_PARTY}/lib
         
