@@ -8,6 +8,12 @@ docker build -t anroid:v1
 FROM debian:10 as builder
 USER root
 
+ENV DEBIAN_FRONTEND noninteractive
+
+ENV APT_KEY_DONT_WARN_ON_DANGEROUS_USAGE=1
+
+ADD sources.list /etc/apt/sources.list
+
 RUN apt-get update && \
     apt-get -y install wget curl build-essential nasm autoconf automake libtool bzip2 unzip pkg-config default-jdk
 
@@ -47,5 +53,12 @@ RUN gcc --version
 RUN cmake --version
 RUN java --version
 
+ENV GRADLE_USER_HOME=/android/home
+
 SHELL ["/bin/bash", "--login", "-c"]
+~~~
+
+# 备注
+~~~
+ENV GRADLE_USER_HOME=/android/home,将主机上的某个目录映射为gradle的工作目录，避免反复下载
 ~~~
