@@ -10,7 +10,7 @@ def copyOutput(String srcDir,String projName) {
         mkdir -p ./android/${projName}
         find ${srcDir}/source/intercom/build/android/${projName}/app/src/main/java/ -name .svn | xargs rm -rf
         cp -r ${srcDir}/source/intercom/build/android/${projName}/app/src/main/java ./android/${projName}
-        cp -r ${srcDir}/source/intercom/build/android/${projName}/app/build/intermediates/cmake ./android/${projName}
+        cp -r /jenkins/android/build/${projName}/intermediates/cmake ./android/${projName}
         """
     }
 
@@ -21,8 +21,12 @@ def compile(String rootDir,String projName){
         rm -rf local.properties
         touch local.properties
         echo "ndk.dir=/opt/android/sdk/ndk/20.1.5948944\nsdk.dir=/opt/android/sdk" > local.properties
+        if ! grep "buildDir=" build.gradle >/dev/null
+        then
+           sed -i '/allprojects/a\\    buildDir="/android/build/${projName}/"' build.gradle
+        fi
 
-        docker exec android_sdk_4_build /bin/bash -c "source /etc/profile && cd /data/source/intercom/build/android/${projName} && ./gradlew clean && ./gradlew compileReleaseSources && ./gradlew compileDebugSources"
+        docker exec android_sdk_4_build /bin/bash -c "source /etc/profile && cd /data/source/intercom/build/android/${projName} &&  ./gradlew compileReleaseSources && ./gradlew compileDebugSources"
     """
 }
 
@@ -37,7 +41,7 @@ def writeVersion(String filename,String verName,String dateName,String prefix,St
 node{
     def SRCDIR = env.JENKINS_HOME + '/workspace/jingxi_code_update'
     def OUTPUT = env.JENKINS_HOME + '/build/android/intercomsdk'
-    def VERSION = sh(script: "cat ${SRCDIR}/svnversion", returnStdout: true)
+    def VERSION = sh(script: "cat ${SRCDIR}/svnversion", returnStdout: true).trim() 
 
     stage("stop docker"){
         sh '''#!/bin/bash
@@ -82,7 +86,7 @@ node{
             cp version.h ${SRCDIR}/source/intercom/build/android/outdoorproxy/app/src/main/cpp/src/main/version.h
             cp license.h ${SRCDIR}/source/intercom/build/android/Intercom/app/src/main/cpp/src/main/license.h
             rm -rf ./android
-            docker run -dit -v ${SRCDIR}:/data --name android_sdk_4_build android:v1
+            docker run -dit -v /jenkins/android/home:/android/home -v /jenkins/android/build:/android/build -v ${SRCDIR}:/data --name android_sdk_4_build android:v1
         """
     }
     
