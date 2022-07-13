@@ -127,3 +127,13 @@ node{
     }
 }
 ~~~
+
+# 备注 
+~~~
+ docker run -dit -v /jenkins/android/home:/android/home -v /jenkins/android/build:/android/build -v ${SRCDIR}:/data --name android_sdk_4_build android:v1
+-v /jenkins/android/home:/android/home： 虚拟gradle工作目录
+-v /jenkins/android/build:/android/build:虚拟编译输出根目录
+-v ${SRCDIR}:/data： 源码目录
+
+默认android会编译到源码所在目录，因为我们没办法将andrid编译容器设置为jenkins用户，只能以root用户运行，这样源码目录下产生需要多root权限的文件导致源码不能更新。
+~~~
