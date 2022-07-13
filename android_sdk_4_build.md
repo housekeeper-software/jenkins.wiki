@@ -26,7 +26,7 @@ def compile(String rootDir,String projName){
            sed -i '/allprojects/a\\    buildDir="/android/build/${projName}/"' build.gradle
         fi
 
-        docker exec android_sdk_4_build /bin/bash -c "source /etc/profile && cd /data/source/intercom/build/android/${projName} &&  ./gradlew compileReleaseSources && ./gradlew compileDebugSources"
+        docker exec android_sdk_4_build /bin/bash -c "source /etc/profile && cd /data/source/intercom/build/android/${projName} && ./gradlew clean && ./gradlew compileReleaseSources && ./gradlew compileDebugSources"
     """
 }
 
