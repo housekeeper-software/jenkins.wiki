@@ -1,5 +1,5 @@
 channel = jingxi
-
+~~~
 node{
     def SRCDIR = env.JENKINS_HOME + '/workspace/jingxi_code_update'
     def OUTPUT = env.JENKINS_HOME + '/build/rv1109/dist'
@@ -23,3 +23,4 @@ node{
         """
     }
 }
+~~~
