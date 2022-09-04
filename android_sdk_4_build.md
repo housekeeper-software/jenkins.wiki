@@ -24,6 +24,10 @@ def compile(String rootDir){
         chmod +x ${rootDir}/source/intercom/build/android/outdoorproxy/app/src/main/cpp/build_armv7a.sh
         chmod +x ${rootDir}/source/intercom/build/android/outdoorproxy/app/src/main/cpp/build_arm64-v8a.sh
         
+        chmod +x ${rootDir}/source/intercom/build/android/imageproc/app/src/main/cpp/build.sh
+        chmod +x ${rootDir}/source/intercom/build/android/imageproc/app/src/main/cpp/build_armv7a.sh
+        chmod +x ${rootDir}/source/intercom/build/android/imageproc/app/src/main/cpp/build_arm64-v8a.sh
+        
         chmod +x ./build-all.sh
         rm -rf build
         docker exec android_sdk_4_build /bin/bash -c "source /etc/profile && cd /build && ./build-all.sh /data/source"
