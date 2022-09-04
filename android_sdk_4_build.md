@@ -8,26 +8,7 @@ white_list: Zg2vhkbmTbkAahp/oSCP7e/GC5b36ys1pLdqY8wJr7mWXscAJ6rb4Bxs7ZP/iWM9rAd1
 def compile(String rootDir){
     sh """
         cp -f ${rootDir}/source/intercom/build/android/cmake/build-all.sh .
-        chmod +x ${rootDir}/source/intercom/build/android/Intercom/app/src/main/cpp/build.sh
-        chmod +x ${rootDir}/source/intercom/build/android/Intercom/app/src/main/cpp/build_armv7a.sh
-        chmod +x ${rootDir}/source/intercom/build/android/Intercom/app/src/main/cpp/build_arm64-v8a.sh
-        
-        chmod +x ${rootDir}/source/intercom/build/android/Server/app/src/main/cpp/build.sh
-        chmod +x ${rootDir}/source/intercom/build/android/Server/app/src/main/cpp/build_armv7a.sh
-        chmod +x ${rootDir}/source/intercom/build/android/Server/app/src/main/cpp/build_arm64-v8a.sh
-        
-        chmod +x ${rootDir}/source/intercom/build/android/outdoor/app/src/main/cpp/build.sh
-        chmod +x ${rootDir}/source/intercom/build/android/outdoor/app/src/main/cpp/build_armv7a.sh
-        chmod +x ${rootDir}/source/intercom/build/android/outdoor/app/src/main/cpp/build_arm64-v8a.sh
-        
-        chmod +x ${rootDir}/source/intercom/build/android/outdoorproxy/app/src/main/cpp/build.sh
-        chmod +x ${rootDir}/source/intercom/build/android/outdoorproxy/app/src/main/cpp/build_armv7a.sh
-        chmod +x ${rootDir}/source/intercom/build/android/outdoorproxy/app/src/main/cpp/build_arm64-v8a.sh
-        
-        chmod +x ${rootDir}/source/intercom/build/android/imageproc/app/src/main/cpp/build.sh
-        chmod +x ${rootDir}/source/intercom/build/android/imageproc/app/src/main/cpp/build_armv7a.sh
-        chmod +x ${rootDir}/source/intercom/build/android/imageproc/app/src/main/cpp/build_arm64-v8a.sh
-        
+        find ${rootDir}/source/intercom/build/android -name *.sh | xargs chmod +x
         chmod +x ./build-all.sh
         rm -rf build
         docker exec android_sdk_4_build /bin/bash -c "source /etc/profile && cd /build && ./build-all.sh /data/source"
