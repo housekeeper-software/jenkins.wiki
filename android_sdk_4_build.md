@@ -7,7 +7,7 @@ white_list: Zg2vhkbmTbkAahp/oSCP7e/GC5b36ys1pLdqY8wJr7mWXscAJ6rb4Bxs7ZP/iWM9rAd1
 ~~~
 def compile(String rootDir){
     sh """
-        cp ${rootDir}/source/intercom/build/android/cmake/build-all.sh .
+        cp -f ${rootDir}/source/intercom/build/android/cmake/build-all.sh .
         chmod +x ${rootDir}/source/intercom/build/android/Intercom/app/src/main/cpp/build.sh
         chmod +x ${rootDir}/source/intercom/build/android/Intercom/app/src/main/cpp/build_armv7a.sh
         chmod +x ${rootDir}/source/intercom/build/android/Intercom/app/src/main/cpp/build_arm64-v8a.sh
