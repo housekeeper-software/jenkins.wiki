@@ -53,12 +53,16 @@ RUN gcc --version
 RUN cmake --version
 RUN java --version
 
-ENV GRADLE_USER_HOME=/android/home
-
 SHELL ["/bin/bash", "--login", "-c"]
-~~~
 
-# 备注
-~~~
-ENV GRADLE_USER_HOME=/android/home,将主机上的某个目录映射为gradle的工作目录，避免反复下载
+#FROM builder as developer
+
+#RUN groupadd --g 112 jenkins   && useradd -d /home/jenkins -m -s /bin/bash  -g 112 -u 106 jenkins
+#USER jenkins
+
+#WORKDIR /home/jenkins
+
+#RUN mkdir -p /home/jenkins/android/build
+
+#SHELL ["/bin/bash", "--login", "-c"]
 ~~~
