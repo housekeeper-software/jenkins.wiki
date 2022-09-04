@@ -5,28 +5,28 @@ white_list: Zg2vhkbmTbkAahp/oSCP7e/GC5b36ys1pLdqY8wJr7mWXscAJ6rb4Bxs7ZP/iWM9rAd1
 描述：com.hachismart.iot.iohapp;com.jingxi.smartlife;com.smartlife.door_manager_application;
 ~~~
 ~~~
-def copyOutput(String srcDir,String projName) {
+def compile(String rootDir){
     sh """
-        mkdir -p ./android/${projName}
-        find ${srcDir}/source/intercom/build/android/${projName}/app/src/main/java/ -name .svn | xargs rm -rf
-        cp -r ${srcDir}/source/intercom/build/android/${projName}/app/src/main/java ./android/${projName}
-        cp -r /jenkins/android/build/${projName}/intermediates/cmake ./android/${projName}
-        """
-    }
-
-def compile(String rootDir,String projName){
-    sh """
-        cd ${rootDir}/source/intercom/build/android/${projName}
-        chmod +x gradlew
-        rm -rf local.properties
-        touch local.properties
-        echo "ndk.dir=/opt/android/sdk/ndk/20.1.5948944\nsdk.dir=/opt/android/sdk" > local.properties
-        if ! grep "buildDir=" build.gradle >/dev/null
-        then
-           sed -i '/allprojects/a\\    buildDir="/android/build/${projName}/"' build.gradle
-        fi
-
-        docker exec android_sdk_4_build /bin/bash -c "source /etc/profile && cd /data/source/intercom/build/android/${projName} && ./gradlew clean && ./gradlew compileReleaseSources && ./gradlew compileDebugSources"
+        cp ${rootDir}/source/intercom/build/android/cmake/build-all.sh .
+        chmod +x ${rootDir}/source/intercom/build/android/Intercom/app/src/main/cpp/build.sh
+        chmod +x ${rootDir}/source/intercom/build/android/Intercom/app/src/main/cpp/build_armv7a.sh
+        chmod +x ${rootDir}/source/intercom/build/android/Intercom/app/src/main/cpp/build_arm64-v8a.sh
+        
+        chmod +x ${rootDir}/source/intercom/build/android/Server/app/src/main/cpp/build.sh
+        chmod +x ${rootDir}/source/intercom/build/android/Server/app/src/main/cpp/build_armv7a.sh
+        chmod +x ${rootDir}/source/intercom/build/android/Server/app/src/main/cpp/build_arm64-v8a.sh
+        
+        chmod +x ${rootDir}/source/intercom/build/android/outdoor/app/src/main/cpp/build.sh
+        chmod +x ${rootDir}/source/intercom/build/android/outdoor/app/src/main/cpp/build_armv7a.sh
+        chmod +x ${rootDir}/source/intercom/build/android/outdoor/app/src/main/cpp/build_arm64-v8a.sh
+        
+        chmod +x ${rootDir}/source/intercom/build/android/outdoorproxy/app/src/main/cpp/build.sh
+        chmod +x ${rootDir}/source/intercom/build/android/outdoorproxy/app/src/main/cpp/build_armv7a.sh
+        chmod +x ${rootDir}/source/intercom/build/android/outdoorproxy/app/src/main/cpp/build_arm64-v8a.sh
+        
+        chmod +x ./build-all.sh
+        rm -rf build
+        docker exec android_sdk_4_build /bin/bash -c "source /etc/profile && cd /build && ./build-all.sh /data/source"
     """
 }
 
@@ -40,6 +40,7 @@ def writeVersion(String filename,String verName,String dateName,String prefix,St
 
 node{
     def SRCDIR = env.JENKINS_HOME + '/workspace/jingxi_code_update'
+    def PRJDIR = env.JENKINS_HOME + '/workspace/' + env.JOB_NAME
     def OUTPUT = env.JENKINS_HOME + '/build/android/intercomsdk'
     def VERSION = sh(script: "cat ${SRCDIR}/svnversion", returnStdout: true).trim() 
 
@@ -85,35 +86,18 @@ node{
             cp version.h ${SRCDIR}/source/intercom/build/android/Server/app/src/main/cpp/src/main/version.h
             cp version.h ${SRCDIR}/source/intercom/build/android/outdoorproxy/app/src/main/cpp/src/main/version.h
             cp license.h ${SRCDIR}/source/intercom/build/android/Intercom/app/src/main/cpp/src/main/license.h
-            rm -rf ./android
-            docker run -dit -v /jenkins/android/home:/android/home -v /jenkins/android/build:/android/build -v ${SRCDIR}:/data --name android_sdk_4_build android:v1
+            docker run -dit --user=106:112 -v ${PRJDIR}:/build -v ${SRCDIR}:/data --name android_sdk_4_build android:v1
         """
     }
     
-    stage("build intercom"){ 
-        compile(SRCDIR,'Intercom')
+    stage("build"){ 
+        compile(SRCDIR)
     }
-    
-    stage("build server"){
-        compile(SRCDIR,'Server')
-    }
-    
-    stage("build outdoor"){        
-        compile(SRCDIR,'outdoor')
-    }
-   
-    stage("build outdoorproxy"){        
-        compile(SRCDIR,'outdoorproxy')
-    }
-    
+        
     stage("pack android sdk"){
-        copyOutput(SRCDIR,'Intercom')
-        copyOutput(SRCDIR,'Server')
-        copyOutput(SRCDIR,'outdoor')
-        copyOutput(SRCDIR,'outdoorproxy')
         sh """
             mkdir -p ${OUTPUT}
-            cd ./android
+            cd ${PRJDIR}/build/output
             find ./ -name *.a | xargs rm -rf
             find . -type d -name ".svn" |xargs rm -rf
             tar zcvf ${OUTPUT}/androidsdk_LicenseVaild_version_4_0_${VERSION}.tar.gz .
@@ -126,14 +110,4 @@ node{
         """  
     }
 }
-~~~
-
-# 备注 
-~~~
- docker run -dit -v /jenkins/android/home:/android/home -v /jenkins/android/build:/android/build -v ${SRCDIR}:/data --name android_sdk_4_build android:v1
--v /jenkins/android/home:/android/home： 虚拟gradle工作目录
--v /jenkins/android/build:/android/build:虚拟编译输出根目录
--v ${SRCDIR}:/data： 源码目录
-
-默认android会编译到源码所在目录，因为我们没办法将andrid编译容器设置为jenkins用户，只能以root用户运行，这样源码目录下产生需要多root权限的文件导致源码不能更新。
 ~~~
