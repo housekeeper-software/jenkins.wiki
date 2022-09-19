@@ -9,7 +9,7 @@ def writeVersion(String filename,String verName,String dateName,String prefix,St
 
 node{
     def SRCDIR = env.JENKINS_HOME + '/workspace/ssc_code_update'
-    def VERSION = sh(script: "cat ${SRCDIR}/svnversion", returnStdout: true)
+    def VERSION = sh(script: "cat ${SRCDIR}/svnversion", returnStdout: true).trim()
     stage("prepare"){
         sh '''#!/bin/bash
             del_container(){
@@ -31,11 +31,12 @@ node{
             cp version.h ${SRCDIR}/source/server/usercenter/main/version.h
             cp version.h ${SRCDIR}/source/server/servicecenter/main/version.h
             cp version.h ${SRCDIR}/source/server/relayserver/main/version.h
+            cp version.h ${SRCDIR}/source/server/engineerproxy/main/version.h
         """
     }
     stage("build"){
         sh """
-            docker run -dit -v ${SRCDIR}:/data --name ssc_server_build cdev:v1
+            docker run -dit --user=106:112 -v ${SRCDIR}:/data --name ssc_server_build cdev:v1
             docker exec ssc_server_build /bin/bash -c "chmod +x /data/source/server/linux/coocare_build.sh && cd /data/source/server/linux && ./coocare_build.sh /data/source/server/third_party_build/linux/dist /data/source/server/build"
             docker stop ssc_server_build
             docker rm ssc_server_build
