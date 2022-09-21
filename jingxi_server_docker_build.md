@@ -11,15 +11,15 @@ node{
             mkdir bin
             cp ${THIRD_PARTY}/source/server/third_party_build/linux/dist/lib/* ./lib
             cp ${SRCDIR}/source/server/build/* ./bin
-            cp ${SRCDIR}/source/server/docker/dockerfile .
+            cp -r ${SRCDIR}/source/server/docker/transit/* .
             
-            docker build -t registry.cn-shanghai.aliyuncs.com/smartlife-docker/transit_release:latest .
+            docker build -t registry.cn-shanghai.aliyuncs.com/smartlife-docker/transit:latest .
         """
     }
     stage("upload"){
         sh'''
-            docker login -u xxx -p xxx registry.cn-shanghai.aliyuncs.com
-            docker push registry.cn-shanghai.aliyuncs.com/smartlife-docker/transit_release:latest
+            docker login -u jingxi@starsoftcomm.com -p Jx5100061000 registry.cn-shanghai.aliyuncs.com
+            docker push registry.cn-shanghai.aliyuncs.com/smartlife-docker/transit:latest
         '''
     }
 }
