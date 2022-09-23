@@ -18,26 +18,9 @@ node{
     }
     stage("upload"){
         sh'''
-            docker login -u jingxi@starsoftcomm.com -p Jx5100061000 registry.cn-shanghai.aliyuncs.com
+            docker login -u x -p y registry.cn-shanghai.aliyuncs.com
             docker push registry.cn-shanghai.aliyuncs.com/smartlife-docker/transit:latest
         '''
     }
 }
-~~~
-# 镜像打包
-~~~
-FROM debian:10
-USER root
-
-RUN apt-get update \
-	&& apt-get install -y libatomic1 \
-	&& apt-get -y clean
-
-
-WORKDIR /app
-COPY lib /app/lib
-COPY bin /app
-
-ENV LIBDIR /app/lib
-ENV LD_LIBRARY_PATH ${LD_LIBRARY_PATH:+$LD_LIBRARY_PATH:}$LIBDIR
 ~~~
