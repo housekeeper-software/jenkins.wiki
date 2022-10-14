@@ -28,6 +28,7 @@ node{
         writeVersion("version.h","JXVERSION","JXBUILDTIME","1.0.0.",VERSION)
         sh"""
             cp version.h ${SRCDIR}/source/intercom/build/desktop/outdoor/outdoorapp/version.h
+            cp version.h ${SRCDIR}/source/intercom/build/desktop/outdoor/nfcservice/version.h
             cp version.h ${SRCDIR}/source/intercom/build/desktop/outdoor/rv1109/factory/version.h
         """
     }
