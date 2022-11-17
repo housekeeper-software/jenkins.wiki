@@ -48,6 +48,8 @@ node{
             rm -rf ${SRCDIR}/source/third_party/android-clang
             mkdir -p ${SRCDIR}/source/third_party/android-clang
             cd ${SRCDIR}/source/third_party_build/android
+            chmod +x dist-header.sh
+            chmod +x dist-lib.sh
             ./dist-header.sh ${SRCDIR}/source/third_party/android-clang/include
             ./dist-lib.sh ${SRCDIR}/source/third_party/android-clang/jniLibs
         """
